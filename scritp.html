@@ -1,0 +1,655 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UR-CST Campus Showcase Video Script - Binary Hub</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            background: linear-gradient(135deg, #ffffff 0%, #ffffff 100%);
+            min-height: 100vh;
+            color: #333;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .header {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            padding: 30px;
+            margin-bottom: 30px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+            text-align: center;
+        }
+
+        .header h1 {
+            color: #2c3e50;
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+
+        .header .subtitle {
+            color: #7f8c8d;
+            font-size: 1.2em;
+            margin-bottom: 20px;
+        }
+
+        .download-btn {
+            background: linear-gradient(135deg, #3498db, #2980b9);
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            font-size: 1.1em;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(52, 152, 219, 0.3);
+        }
+
+        .download-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(52, 152, 219, 0.4);
+        }
+
+        .script-content {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            padding: 40px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+        }
+
+        .scene {
+            margin-bottom: 35px;
+            border-left: 4px solid #434343;
+            padding: 20px;
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            border-radius: 0 10px 10px 0;
+            transition: all 0.3s ease;
+        }
+
+        .scene:hover {
+            transform: translateX(5px);
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .scene-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .scene-title {
+            font-size: 1.4em;
+            font-weight: 700;
+            color: #2c3e50;
+            margin-right: 15px;
+        }
+
+        .timestamp {
+            background: #3498db;
+            color: white;
+            padding: 5px 12px;
+            border-radius: 15px;
+            font-size: 0.9em;
+            font-weight: 600;
+        }
+
+        .video-direction {
+            background: rgba(230, 126, 34, 0.1);
+            border-left: 3px solid #e67e22;
+            padding: 10px 15px;
+            margin: 10px 0;
+            border-radius: 0 8px 8px 0;
+            font-style: italic;
+        }
+
+        .video-icon {
+            color: #e67e22;
+            margin-right: 8px;
+        }
+
+        .narration {
+            background: rgba(46, 204, 113, 0.1);
+            border-left: 3px solid #2ecc71;
+            padding: 15px;
+            margin: 10px 0;
+            border-radius: 0 8px 8px 0;
+        }
+
+        .narrator-icon {
+            color: #2ecc71;
+            margin-right: 8px;
+        }
+
+        .quote {
+            font-style: italic;
+            color: #2c3e50;
+            font-size: 1.05em;
+            line-height: 1.7;
+        }
+
+        .highlight {
+            background: linear-gradient(120deg, #a8edea 0%, #fed6e3 100%);
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-weight: 600;
+        }
+
+        .binary-hub-section {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border-left-color: #fff;
+        }
+
+        .binary-hub-section .video-direction {
+            background: rgba(255, 255, 255, 0.1);
+            border-left-color: rgba(255, 255, 255, 0.7);
+            color: rgba(255, 255, 255, 0.9);
+        }
+
+        .binary-hub-section .narration {
+            background: rgba(255, 255, 255, 0.1);
+            border-left-color: rgba(255, 255, 255, 0.7);
+        }
+
+        .binary-hub-section .quote {
+            color: #fff;
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 40px;
+            color: rgba(255, 255, 255, 0.8);
+        }
+
+        .loading {
+            display: none;
+            text-align: center;
+            margin: 20px 0;
+        }
+
+        .spinner {
+            border: 3px solid rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            border-top: 3px solid #3498db;
+            width: 30px;
+            height: 30px;
+            animation: spin 1s linear infinite;
+            margin: 0 auto;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 15px;
+            }
+            
+            .header h1 {
+                font-size: 2em;
+            }
+            
+            .scene {
+                padding: 15px;
+            }
+            
+            .scene-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 10px;
+            }
+        }
+
+        .pdf-preview {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🎬 UR-CST Campus Showcase Video Script</h1>
+            <div class="subtitle">Produced by Multimedia Team</div>
+            <button class="download-btn" onclick="generatePDF()">📥 Download PDF Script</button>
+            <div class="loading" id="loadingSpinner">
+                <div class="spinner"></div>
+                <p>Generating PDF...</p>
+            </div>
+        </div>
+
+        <div class="script-content" id="scriptContent">
+            <div class="scene">
+                <div class="scene-header">
+                    <div class="scene-title">Opening</div>
+                    <div class="timestamp">0:00 – 0:20</div>
+                </div>
+                <div class="video-direction">
+                    <span class="video-icon">🎥</span>
+                    Wide shot of Kigali city → zoom into UR-CST main gate.
+                </div>
+                <div class="narration">
+                    <span class="narrator-icon">🎙️</span>
+                    <div class="quote">
+                        "Welcome to the <span class="highlight">University of Rwanda – College of Science and Technology</span>, the home of innovation, creativity, and knowledge. This is where ideas take shape, leaders are made, and the future of Rwanda is built."
+                    </div>
+                </div>
+            </div>
+
+            <div class="scene">
+                <div class="scene-header">
+                    <div class="scene-title">Campus Gates</div>
+                    <div class="timestamp">0:20 – 0:40</div>
+                </div>
+                <div class="video-direction">
+                    <span class="video-icon">🎥</span>
+                    Clips of students entering the main gate, friendly guards, campus surroundings.
+                </div>
+                <div class="narration">
+                    <span class="narrator-icon">🎙️</span>
+                    <div class="quote">
+                        "Our gates welcome thousands of students every day, connecting them to an environment full of opportunities, collaboration, and discovery."
+                    </div>
+                </div>
+            </div>
+
+            <div class="scene">
+                <div class="scene-header">
+                    <div class="scene-title">Muhabura Building</div>
+                    <div class="timestamp">0:40 – 1:00</div>
+                </div>
+                <div class="video-direction">
+                    <span class="video-icon">🎥</span>
+                    Exterior shot → inside Muhabura Hall during a lecture or event.
+                </div>
+                <div class="narration">
+                    <span class="narrator-icon">🎙️</span>
+                    <div class="quote">
+                        "The <span class="highlight">Muhabura Building</span> is one of our most iconic spaces. It is home to major conferences, seminars, and academic gatherings that bring together students, staff, and partners from across the world."
+                    </div>
+                </div>
+            </div>
+
+            <div class="scene">
+                <div class="scene-header">
+                    <div class="scene-title">Einstein (KIST 2) Building</div>
+                    <div class="timestamp">1:00 – 1:20</div>
+                </div>
+                <div class="video-direction">
+                    <span class="video-icon">🎥</span>
+                    Exterior + labs inside with students working.
+                </div>
+                <div class="narration">
+                    <span class="narrator-icon">🎙️</span>
+                    <div class="quote">
+                        "The <span class="highlight">Einstein Building</span>, also called KIST 2, hosts advanced research in physics and innovation. It's where knowledge meets discovery—nurturing the next generation of scientists."
+                    </div>
+                </div>
+            </div>
+
+            <div class="scene">
+                <div class="scene-header">
+                    <div class="scene-title">School of ICT</div>
+                    <div class="timestamp">1:20 – 1:40</div>
+                </div>
+                <div class="video-direction">
+                    <span class="video-icon">🎥</span>
+                    Computer labs, coding sessions, group work.
+                </div>
+                <div class="narration">
+                    <span class="narrator-icon">🎙️</span>
+                    <div class="quote">
+                        "At the <span class="highlight">School of ICT</span>, students dive deep into computing, programming, and digital solutions—preparing to drive Rwanda's digital transformation."
+                    </div>
+                </div>
+            </div>
+
+            <div class="scene">
+                <div class="scene-header">
+                    <div class="scene-title">School of Engineering</div>
+                    <div class="timestamp">1:40 – 2:00</div>
+                </div>
+                <div class="video-direction">
+                    <span class="video-icon">🎥</span>
+                    Mechanical labs, electrical circuits, civil engineering projects.
+                </div>
+                <div class="narration">
+                    <span class="narrator-icon">🎙️</span>
+                    <div class="quote">
+                        "The <span class="highlight">School of Engineering</span> is where innovation becomes reality. From machines and energy systems to construction and technology, our students are building the foundations of tomorrow."
+                    </div>
+                </div>
+            </div>
+
+            <div class="scene">
+                <div class="scene-header">
+                    <div class="scene-title">School of Architecture & Built Environment</div>
+                    <div class="timestamp">2:00 – 2:20</div>
+                </div>
+                <div class="video-direction">
+                    <span class="video-icon">🎥</span>
+                    Students drawing, building models, or discussing designs.
+                </div>
+                <div class="narration">
+                    <span class="narrator-icon">🎙️</span>
+                    <div class="quote">
+                        "In the <span class="highlight">School of Architecture and Built Environment</span>, creativity meets practicality—designing sustainable spaces for Rwanda and beyond."
+                    </div>
+                </div>
+            </div>
+
+            <div class="scene">
+                <div class="scene-header">
+                    <div class="scene-title">Library & Student Life</div>
+                    <div class="timestamp">2:20 – 2:50</div>
+                </div>
+                <div class="video-direction">
+                    <span class="video-icon">🎥</span>
+                    Library shots, students studying, group discussions outside, clubs in action.
+                </div>
+                <div class="narration">
+                    <span class="narrator-icon">🎙️</span>
+                    <div class="quote">
+                        "Our <span class="highlight">library</span> provides a rich space for study and research, while student clubs, associations, and activities make UR-CST a vibrant community full of learning and friendship."
+                    </div>
+                </div>
+            </div>
+
+            <div class="scene binary-hub-section">
+                <div class="scene-header">
+                    <div class="scene-title">Binary Hub</div>
+                    <div class="timestamp">2:50 – 3:20</div>
+                </div>
+                <div class="video-direction">
+                    <span class="video-icon">🎥</span>
+                    Binary Hub space, students collaborating, prototyping, coding.
+                </div>
+                <div class="narration">
+                    <span class="narrator-icon">🎙️</span>
+                    <div class="quote">
+                        "At the heart of our innovation culture is the <span class="highlight">Binary Hub</span>—an incubation space where students, alumni, and experts come together to create digital solutions for real-world challenges. Here, ideas turn into startups, and dreams become projects that impact communities."
+                    </div>
+                </div>
+            </div>
+
+            <div class="scene">
+                <div class="scene-header">
+                    <div class="scene-title">Closing</div>
+                    <div class="timestamp">3:20 – 3:40</div>
+                </div>
+                <div class="video-direction">
+                    <span class="video-icon">🎥</span>
+                    Drone shot of the whole campus → fade into UR-CST + Binary Hub logos.
+                </div>
+                <div class="narration">
+                    <span class="narrator-icon">🎙️</span>
+                    <div class="quote">
+                        "Welcome to the University of Rwanda – College of Science and Technology. Together, let's innovate, collaborate, and shape the future."
+                    </div>
+                </div>
+                <div class="video-direction">
+                    <span class="video-icon">🎶</span>
+                    Music rises, fade out.
+                </div>
+            </div>
+        </div>
+
+        <div class="footer">
+            <p>© 2025 Binary Hub - University of Rwanda, College of Science and Technology</p>
+        </div>
+    </div>
+
+    <!-- Hidden PDF content for better formatting -->
+    <div class="pdf-preview" id="pdfContent">
+        <div style="text-align: center; margin-bottom: 30px;">
+            <h1>🎬 UR-CST Campus Showcase Video Script</h1>
+            <h2>Produced by Binary Hub</h2>
+            <p>University of Rwanda - College of Science and Technology</p>
+        </div>
+
+        <div style="margin-bottom: 25px;">
+            <h3>Opening (0:00 – 0:20)</h3>
+            <p><strong>🎥 Video:</strong> Wide shot of Kigali city → zoom into UR-CST main gate.</p>
+            <p><strong>🎙️ Narrator:</strong> "Welcome to the University of Rwanda – College of Science and Technology, the home of innovation, creativity, and knowledge. This is where ideas take shape, leaders are made, and the future of Rwanda is built."</p>
+        </div>
+
+        <div style="margin-bottom: 25px;">
+            <h3>Campus Gates (0:20 – 0:40)</h3>
+            <p><strong>🎥 Video:</strong> Clips of students entering the main gate, friendly guards, campus surroundings.</p>
+            <p><strong>🎙️ Narrator:</strong> "Our gates welcome thousands of students every day, connecting them to an environment full of opportunities, collaboration, and discovery."</p>
+        </div>
+
+        <div style="margin-bottom: 25px;">
+            <h3>Muhabura Building (0:40 – 1:00)</h3>
+            <p><strong>🎥 Video:</strong> Exterior shot → inside Muhabura Hall during a lecture or event.</p>
+            <p><strong>🎙️ Narrator:</strong> "The Muhabura Building is one of our most iconic spaces. It is home to major conferences, seminars, and academic gatherings that bring together students, staff, and partners from across the world."</p>
+        </div>
+
+        <div style="margin-bottom: 25px;">
+            <h3>Einstein (KIST 2) Building (1:00 – 1:20)</h3>
+            <p><strong>🎥 Video:</strong> Exterior + labs inside with students working.</p>
+            <p><strong>🎙️ Narrator:</strong> "The Einstein Building, also called KIST 2, hosts advanced research in physics and innovation. It's where knowledge meets discovery—nurturing the next generation of scientists."</p>
+        </div>
+
+        <div style="margin-bottom: 25px;">
+            <h3>School of ICT (1:20 – 1:40)</h3>
+            <p><strong>🎥 Video:</strong> Computer labs, coding sessions, group work.</p>
+            <p><strong>🎙️ Narrator:</strong> "At the School of ICT, students dive deep into computing, programming, and digital solutions—preparing to drive Rwanda's digital transformation."</p>
+        </div>
+
+        <div style="margin-bottom: 25px;">
+            <h3>School of Engineering (1:40 – 2:00)</h3>
+            <p><strong>🎥 Video:</strong> Mechanical labs, electrical circuits, civil engineering projects.</p>
+            <p><strong>🎙️ Narrator:</strong> "The School of Engineering is where innovation becomes reality. From machines and energy systems to construction and technology, our students are building the foundations of tomorrow."</p>
+        </div>
+
+        <div style="margin-bottom: 25px;">
+            <h3>School of Architecture & Built Environment (2:00 – 2:20)</h3>
+            <p><strong>🎥 Video:</strong> Students drawing, building models, or discussing designs.</p>
+            <p><strong>🎙️ Narrator:</strong> "In the School of Architecture and Built Environment, creativity meets practicality—designing sustainable spaces for Rwanda and beyond."</p>
+        </div>
+
+        <div style="margin-bottom: 25px;">
+            <h3>Library & Student Life (2:20 – 2:50)</h3>
+            <p><strong>🎥 Video:</strong> Library shots, students studying, group discussions outside, clubs in action.</p>
+            <p><strong>🎙️ Narrator:</strong> "Our library provides a rich space for study and research, while student clubs, associations, and activities make UR-CST a vibrant community full of learning and friendship."</p>
+        </div>
+
+        <div style="margin-bottom: 25px; background-color: #f0f8ff; padding: 15px; border-radius: 8px;">
+            <h3>Binary Hub (2:50 – 3:20)</h3>
+            <p><strong>🎥 Video:</strong> Binary Hub space, students collaborating, prototyping, coding.</p>
+            <p><strong>🎙️ Narrator:</strong> "At the heart of our innovation culture is the Binary Hub—an incubation space where students, alumni, and experts come together to create digital solutions for real-world challenges. Here, ideas turn into startups, and dreams become projects that impact communities."</p>
+        </div>
+
+        <div style="margin-bottom: 25px;">
+            <h3>Closing (3:20 – 3:40)</h3>
+            <p><strong>🎥 Video:</strong> Drone shot of the whole campus → fade into UR-CST + Binary Hub logos.</p>
+            <p><strong>🎙️ Narrator:</strong> "Welcome to the University of Rwanda – College of Science and Technology. Together, let's innovate, collaborate, and shape the future."</p>
+            <p><strong>🎶 Audio:</strong> Music rises, fade out.</p>
+        </div>
+    </div>
+
+    <script>
+        function generatePDF() {
+            const { jsPDF } = window.jspdf;
+            const doc = new jsPDF();
+            
+            // Show loading spinner
+            document.getElementById('loadingSpinner').style.display = 'block';
+            
+            // Set up PDF styling
+            doc.setFont("helvetica");
+            
+            // Title
+            doc.setFontSize(20);
+            doc.setTextColor(44, 62, 80);
+            doc.text("🎬 UR-CST Campus Showcase Video Script", 105, 20, { align: 'center' });
+            
+            doc.setFontSize(14);
+            doc.setTextColor(127, 140, 141);
+            doc.text("Produced by Binary Hub", 105, 30, { align: 'center' });
+            doc.text("University of Rwanda - College of Science and Technology", 105, 38, { align: 'center' });
+            
+            let yPosition = 55;
+            
+            // Script content
+            const scenes = [
+                {
+                    title: "Opening (0:00 – 0:20)",
+                    video: "Wide shot of Kigali city → zoom into UR-CST main gate.",
+                    narration: "Welcome to the University of Rwanda – College of Science and Technology, the home of innovation, creativity, and knowledge. This is where ideas take shape, leaders are made, and the future of Rwanda is built."
+                },
+                {
+                    title: "Campus Gates (0:20 – 0:40)",
+                    video: "Clips of students entering the main gate, friendly guards, campus surroundings.",
+                    narration: "Our gates welcome thousands of students every day, connecting them to an environment full of opportunities, collaboration, and discovery."
+                },
+                {
+                    title: "Muhabura Building (0:40 – 1:00)",
+                    video: "Exterior shot → inside Muhabura Hall during a lecture or event.",
+                    narration: "The Muhabura Building is one of our most iconic spaces. It is home to major conferences, seminars, and academic gatherings that bring together students, staff, and partners from across the world."
+                },
+                {
+                    title: "Einstein (KIST 2) Building (1:00 – 1:20)",
+                    video: "Exterior + labs inside with students working.",
+                    narration: "The Einstein Building, also called KIST 2, hosts advanced research in physics and innovation. It's where knowledge meets discovery—nurturing the next generation of scientists."
+                },
+                {
+                    title: "School of ICT (1:20 – 1:40)",
+                    video: "Computer labs, coding sessions, group work.",
+                    narration: "At the School of ICT, students dive deep into computing, programming, and digital solutions—preparing to drive Rwanda's digital transformation."
+                },
+                {
+                    title: "School of Engineering (1:40 – 2:00)",
+                    video: "Mechanical labs, electrical circuits, civil engineering projects.",
+                    narration: "The School of Engineering is where innovation becomes reality. From machines and energy systems to construction and technology, our students are building the foundations of tomorrow."
+                },
+                {
+                    title: "School of Architecture & Built Environment (2:00 – 2:20)",
+                    video: "Students drawing, building models, or discussing designs.",
+                    narration: "In the School of Architecture and Built Environment, creativity meets practicality—designing sustainable spaces for Rwanda and beyond."
+                },
+                {
+                    title: "Library & Student Life (2:20 – 2:50)",
+                    video: "Library shots, students studying, group discussions outside, clubs in action.",
+                    narration: "Our library provides a rich space for study and research, while student clubs, associations, and activities make UR-CST a vibrant community full of learning and friendship."
+                },
+                {
+                    title: "Binary Hub (2:50 – 3:20)",
+                    video: "Binary Hub space, students collaborating, prototyping, coding.",
+                    narration: "At the heart of our innovation culture is the Binary Hub—an incubation space where students, alumni, and experts come together to create digital solutions for real-world challenges. Here, ideas turn into startups, and dreams become projects that impact communities."
+                },
+                {
+                    title: "Closing (3:20 – 3:40)",
+                    video: "Drone shot of the whole campus → fade into UR-CST + Binary Hub logos.",
+                    narration: "Welcome to the University of Rwanda – College of Science and Technology. Together, let's innovate, collaborate, and shape the future.",
+                    extra: "🎶 Music rises, fade out."
+                }
+            ];
+
+            scenes.forEach((scene, index) => {
+                // Check if we need a new page
+                if (yPosition > 250) {
+                    doc.addPage();
+                    yPosition = 20;
+                }
+
+                // Scene title
+                doc.setFontSize(14);
+                doc.setTextColor(52, 152, 219);
+                doc.text(scene.title, 20, yPosition);
+                yPosition += 8;
+
+                // Video direction
+                doc.setFontSize(10);
+                doc.setTextColor(230, 126, 34);
+                doc.text("🎥 Video: ", 20, yPosition);
+                doc.setTextColor(0, 0, 0);
+                const videoLines = doc.splitTextToSize(scene.video, 160);
+                doc.text(videoLines, 45, yPosition);
+                yPosition += videoLines.length * 5 + 3;
+
+                // Narration
+                doc.setTextColor(46, 204, 113);
+                doc.text("🎙️ Narrator: ", 20, yPosition);
+                doc.setTextColor(0, 0, 0);
+                const narrationLines = doc.splitTextToSize('"' + scene.narration + '"', 150);
+                doc.text(narrationLines, 45, yPosition);
+                yPosition += narrationLines.length * 5;
+
+                // Extra content (for closing scene)
+                if (scene.extra) {
+                    yPosition += 3;
+                    doc.setTextColor(155, 89, 182);
+                    const extraLines = doc.splitTextToSize(scene.extra, 160);
+                    doc.text(extraLines, 45, yPosition);
+                    yPosition += extraLines.length * 5;
+                }
+
+                yPosition += 10; // Space between scenes
+            });
+
+            // Add footer on last page
+            const pageCount = doc.internal.getNumberOfPages();
+            doc.setPage(pageCount);
+            doc.setFontSize(10);
+            doc.setTextColor(127, 140, 141);
+            doc.text("© 2025 Binary Hub - University of Rwanda, College of Science and Technology", 105, 280, { align: 'center' });
+
+            // Hide loading spinner
+            document.getElementById('loadingSpinner').style.display = 'none';
+
+            // Generate timestamp for filename
+            const now = new Date();
+            const timestamp = now.toISOString().slice(0, 19).replace(/:/g, '-');
+            
+            // Save the PDF
+            doc.save(`UR-CST_Campus_Showcase_Script_${timestamp}.pdf`);
+        }
+
+        // Add smooth scroll behavior and animations
+        document.addEventListener('DOMContentLoaded', function() {
+            // Animate scenes on scroll
+            const scenes = document.querySelectorAll('.scene');
+            const observerOptions = {
+                threshold: 0.1,
+                rootMargin: '0px 0px -50px 0px'
+            };
+
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.opacity = '1';
+                        entry.target.style.transform = 'translateY(0)';
+                    }
+                });
+            }, observerOptions);
+
+            scenes.forEach((scene, index) => {
+                scene.style.opacity = '0';
+                scene.style.transform = 'translateY(30px)';
+                scene.style.transition = `opacity 0.6s ease ${index * 0.1}s, transform 0.6s ease ${index * 0.1}s`;
+                observer.observe(scene);
+            });
+        });
+    </script>
+</body>
+</html>
